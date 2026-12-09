@@ -1085,7 +1085,7 @@ plot2
 plot3 <- ggplot(merged_df, aes(x=neg.lfc_MAGeCK_MRTX1133, y= neg.lfc_MAGeCK_RMC6236)) +
 geom_point(shape = 1) +
     scale_size(transform = "reverse", range = c(0.1,3) ) +
-labs(title= "") + xlab("neg.lfc_MAGeCK_ACBI3") + ylab("neg.lfc_MAGeCK_MRTX1133") +
+labs(title= "") + xlab("neg.lfc_MAGeCK_MRTX1133") + ylab("neg.lfc_MAGeCK_RMC6236") +
        geom_text_repel(aes(label=ifelse(neg.lfc_MAGeCK_MRTX1133 < lfc_threshold  | neg.lfc_MAGeCK_RMC6236 < lfc_threshold, gene, "")), size=3, colour =  "salmon2", max.overlaps = Inf) +
   geom_hline(yintercept=c(0,0), linetype="dotted", colour = "grey45") +
   geom_vline(xintercept=c(0,0), linetype="dotted", colour = "grey45") +
