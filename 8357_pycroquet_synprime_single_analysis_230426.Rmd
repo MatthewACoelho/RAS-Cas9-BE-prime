@@ -150,7 +150,7 @@ lib
 ```
 
 ```{r}
-#get rid of training bases in the Extension sequence
+#get rid of trailing bases in the Extension sequence
 lib <-
   lib %>%
   mutate(Extension_correct = substr(Extension, 5, nchar(Extension))) 
@@ -338,7 +338,7 @@ r5 <- cor(synprime_reads$A427_PE_SYN_BI_R1_reads, synprime_reads$A427_PE_SYN_BI_
 cor.test(synprime_reads$A427_PE_SYN_BI_R1_reads, synprime_reads$A427_PE_SYN_BI_R2_reads, method = "pearson", use="complete.obs")
 
 #correlation between synprime data readcount replicated BI
-plot4 <- ggplot(synprime_reads, aes(x = A427_PE_SYN_BI_R1_reads, y = A427_PE_SYN_BI_R2_reads)) +
+plot5 <- ggplot(synprime_reads, aes(x = A427_PE_SYN_BI_R1_reads, y = A427_PE_SYN_BI_R2_reads)) +
 geom_pointdensity(size = 0.5, position = pos) +
 theme_classic() +
     labs(colour = "density") +
@@ -346,7 +346,7 @@ theme_classic() +
   xlab("R1 \n A427_PE_SYN_BI reads") +
   ylab("R2 \n A427_PE_SYN_BI reads") +
   annotate("text", y = 60000, x = 20000, label = paste("r =", round(r5, 2)), parse = FALSE, size = 3.5) 
-plot4
+plot5
 ```
 
 ```{r}
@@ -415,7 +415,7 @@ synprime_df
 ```
 
 ```{r}
-#these duplicates are an unfortunate introduction due to the fact that CGC as the first bases of the evopreq can match to other, shorter extension sequences. Secondly, the fact that we are introducing synonysmous variants means that some sysnonymous variants are the same as aothers (inteded plus bystander = bystander plus intended)
+#these duplicates are an unfortunate introduction due to the fact that CGC as the first bases of the evopreq can match to other, shorter extension sequences. Secondly, the fact that we are introducing synonymous variants means that some synonymous variants are the same as others (intended plus bystander = bystander plus intended)
  
 #this rare event equates to 94 duplications out of 5,302 pegRNAs -20 188 will be removed
 synprime_df %>%
@@ -1233,7 +1233,7 @@ geom_point(colour = "grey60", size = 0.4, position = pos) +
 theme_classic() +
   geom_hline(yintercept=c(0),linetype="dotted") +
   xlab("AA.number") +
-  ylab("L2FC_A427_PE_SYN_MRTX1133_average_zscore") +
+  ylab("L2FC_A427_PE_SYN_BI2865_average_zscore") +
   #annotate("text", y = 1, x = -2, label = paste("r =", round(r100, 2)), parse = FALSE, size = 3.5) +
   geom_text_repel(aes(label=ifelse(L2FC_A427_PE_SYN_BI2865_average_zscore >3, paste(Mutation), "")), size=2, max.overlaps = Inf, segment.size = 0.2)
 plot5
