@@ -1,5 +1,5 @@
 # README
-Rmarkdowns for data wrangling and plotting
+Rmarkdowns for data wrangling and plotting.
 Data input folders can be found on Zenodo. Change the input path to the downloaded data for the script to run. e.g. <input_BE_screens/>
 
 # Packages and versions 
