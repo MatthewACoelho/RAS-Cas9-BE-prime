@@ -3739,16 +3739,6 @@ TP53_counts <- as_tibble(read.csv("TP53_mutationsTueSep23_16_57_27_2025.csv", st
     mutate(mutation = str_replace_all(mutation, "\\*", "STOP")) %>%
   distinct()
 
-ARID1A_counts <- as_tibble(read.csv("ARID1A_mutationsWedSep24_09_03_14_2025.csv", stringsAsFactors = FALSE, header = TRUE))%>% 
-  rename(amino_acid_position = Position) %>%
-  mutate(mutation = str_remove(AA.Mutation, "p.")) %>%
-  rename(exact_COSMIC_count = Count) %>%
-  select(!c(CDS.Mutation, Type, AA.Mutation)) %>%
-  mutate(gene = "ARID1A") %>%
-    filter(is.na(amino_acid_position) == FALSE) %>%
-    mutate(mutation = str_replace_all(mutation, "\\*", "STOP")) %>%
-  distinct()
-
 BRAF_counts <- as_tibble(read.csv("BRAF_mutationsOct30_10_15_31_2025.csv", stringsAsFactors = FALSE, header = TRUE))%>% 
   rename(amino_acid_position = Position) %>%
   mutate(mutation = str_remove(AA.Mutation, "p.")) %>%
@@ -3770,7 +3760,7 @@ KRAS_counts <- as_tibble(read.csv("KRAS_mutationsThuNov2713_05_092025.csv", stri
   distinct()
 
 counts <- 
-  bind_rows(NF1_counts, EGFR_counts, ALK_counts, TP53_counts, ARID1A_counts, KEAP1_counts, PTEN_counts, BRAF_counts, KRAS_counts)
+  bind_rows(TP53_counts, BRAF_counts, KRAS_counts)
 
 counts_total <- counts %>%
   group_by(gene, mutation) %>%
