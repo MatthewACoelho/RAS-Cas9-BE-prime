@@ -72,11 +72,8 @@ print(raw_reads)
 ```{r}
 # gRNA sequences
 seqs <- as_tibble(read.delim("MinLib109GL.txt", stringsAsFactors = FALSE, header = TRUE, sep =","))
-
-raw_reads
-seqs
 seqs <- seqs %>%
-  mutate(sgRNA = str_sub(sgRNA, 1, -3)) %>%
+mutate(sgRNA = str_remove(sgRNA, "\\.0$")) %>%
   select(-c(chr, start, end))
 
 data <- left_join(raw_reads, seqs)
